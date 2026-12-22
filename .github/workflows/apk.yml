@@ -14,7 +14,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -o MiTV.zip && cd MiTV && gradle assembleDebug
+      - run: unzip -o MiTV.zip && cd MiTV && gradle assembleDebug -Dorg.gradle.jvmargs=-Xmx4g
       - run: gh release create v${{ github.run_number }} MiTV/app/build/outputs/apk/debug/app-debug.apk
         env:
           GH_TOKEN: ${{ github.token }}
